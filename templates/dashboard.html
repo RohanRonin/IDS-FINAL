@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network IDS Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/feather-icons@4.29.0/dist/feather.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i data-feather="shield"></i>
+                Network IDS Dashboard
+            </span>
+            <div class="d-flex">
+                <span class="badge bg-success me-2" id="status-badge">Running</span>
+                <span class="text-light" id="current-time"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-3">
+        <!-- Statistics Row -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title text-muted">Packets Captured</h6>
+                                <h3 class="mb-0" id="packets-captured">0</h3>
+                            </div>
+                            <div class="stat-icon">
+                                <i data-feather="activity" class="text-primary"></i>
+                            </div>
+                        </div>
+                        <small class="text-muted">
+                            <span id="packets-per-second">0</span> packets/sec
+                        </small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title text-muted">Total Alerts</h6>
+                                <h3 class="mb-0" id="total-alerts">0</h3>
+                            </div>
+                            <div class="stat-icon">
+                                <i data-feather="alert-triangle" class="text-warning"></i>
+                            </div>
+                        </div>
+                        <small class="text-muted">
+                            <span id="alerts-last-hour">0</span> in last hour
+                        </small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title text-muted">Critical Alerts</h6>
+                                <h3 class="mb-0 text-danger" id="critical-alerts">0</h3>
+                            </div>
+                            <div class="stat-icon">
+                                <i data-feather="alert-octagon" class="text-danger"></i>
+                            </div>
+                        </div>
+                        <small class="text-muted">Requires attention</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title text-muted">Uptime</h6>
+                                <h3 class="mb-0" id="uptime">0</h3>
+                            </div>
+                            <div class="stat-icon">
+                                <i data-feather="clock" class="text-info"></i>
+                            </div>
+                        </div>
+                        <small class="text-muted">System running</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Alert Trends</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="alertTrendsChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Alert Types Distribution</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="alertTypesChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts and Sources Row -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="card-title mb-0">Recent Alerts</h5>
+                        <div>
+                            <select class="form-select form-select-sm" id="severity-filter">
+                                <option value="">All Severities</option>
+                                <option value="critical">Critical</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Type</th>
+                                        <th>Source</th>
+                                        <th>Target</th>
+                                        <th>Severity</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="alerts-table">
+                                    <!-- Alerts will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Top Alert Sources</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="top-sources">
+                            <!-- Top sources will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">System Status</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="status-item">
+                            <span>Packet Capture:</span>
+                            <span class="badge bg-success" id="capture-status">Active</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Anomaly Detection:</span>
+                            <span class="badge bg-success" id="anomaly-status">Active</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Signature Engine:</span>
+                            <span class="badge bg-success" id="signature-status">Active</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Alert Manager:</span>
+                            <span class="badge bg-success" id="alert-manager-status">Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary btn-sm w-100 mb-2" onclick="exportAlerts()">
+                            <i data-feather="download" class="me-1"></i>
+                            Export Alerts
+                        </button>
+                        <button class="btn btn-secondary btn-sm w-100 mb-2" onclick="refreshData()">
+                            <i data-feather="refresh-cw" class="me-1"></i>
+                            Refresh Data
+                        </button>
+                        <div class="input-group input-group-sm">
+                            <input type="text" class="form-control" placeholder="Search IP..." id="ip-search">
+                            <button class="btn btn-outline-secondary" onclick="searchByIP()">
+                                <i data-feather="search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div class="modal fade" id="alertModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Alert Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="alert-details">
+                    <!-- Alert details will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

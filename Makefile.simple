@@ -1,0 +1,36 @@
+# Simple Makefile for Network IDS (Python-focused)
+
+.PHONY: all clean install-deps setup full-setup run help
+
+# Default target
+all: setup install-deps
+	@echo "Network IDS is ready to run!"
+	@echo "Use 'python3 main.py --help' to see available options."
+
+# Install Python dependencies
+install-deps:
+	pip3 install --user flask scapy numpy pandas psutil
+
+# Create necessary directories
+setup:
+	mkdir -p config logs static templates
+
+# Clean generated files
+clean:
+	rm -f *.pyc
+	rm -rf __pycache__
+	find . -name "*.pyc" -delete
+	find . -name "__pycache__" -delete
+
+# Run the IDS with default settings
+run:
+	python3 main.py --interface lo --web
+
+# Run help
+help:
+	python3 main.py --help
+
+# Full setup
+full-setup: setup install-deps
+	@echo "Setup complete! You can now run the IDS with:"
+	@echo "  python3 main.py --interface lo --web"

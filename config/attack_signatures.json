@@ -1,0 +1,154 @@
+{
+    "signatures": [
+        {
+            "id": "port_scan_tcp",
+            "name": "TCP Port Scan",
+            "description": "Detects TCP port scanning activity",
+            "protocol": "tcp",
+            "ports": [22, 23, 53, 80, 135, 139, 443, 445, 993, 995, 1723, 3389, 5060, 5900],
+            "pattern": "",
+            "severity": "medium",
+            "enabled": true
+        },
+        {
+            "id": "ssh_brute_force",
+            "name": "SSH Brute Force Attack",
+            "description": "Detects SSH brute force login attempts",
+            "protocol": "tcp",
+            "ports": [22],
+            "pattern": "SSH-.*",
+            "severity": "high",
+            "enabled": true
+        },
+        {
+            "id": "web_attack_sql_injection",
+            "name": "SQL Injection Attack",
+            "description": "Detects potential SQL injection attempts",
+            "protocol": "tcp",
+            "ports": [80, 443, 8080, 8443],
+            "pattern": "(union.*select|select.*from|insert.*into|delete.*from|drop.*table|'.*or.*'|\".*or.*\")",
+            "severity": "high",
+            "enabled": true
+        },
+        {
+            "id": "web_attack_xss",
+            "name": "Cross-Site Scripting (XSS)",
+            "description": "Detects potential XSS attack attempts",
+            "protocol": "tcp",
+            "ports": [80, 443, 8080, 8443],
+            "pattern": "(<script|javascript:|onclick=|onerror=|onload=)",
+            "severity": "medium",
+            "enabled": true
+        },
+        {
+            "id": "ftp_brute_force",
+            "name": "FTP Brute Force Attack",
+            "description": "Detects FTP brute force login attempts",
+            "protocol": "tcp",
+            "ports": [21],
+            "pattern": "(USER|PASS)\\s+",
+            "severity": "medium",
+            "enabled": true
+        },
+        {
+            "id": "telnet_access",
+            "name": "Telnet Access Attempt",
+            "description": "Detects telnet connection attempts",
+            "protocol": "tcp",
+            "ports": [23],
+            "pattern": "",
+            "severity": "medium",
+            "enabled": true
+        },
+        {
+            "id": "dns_tunneling",
+            "name": "DNS Tunneling",
+            "description": "Detects potential DNS tunneling activity",
+            "protocol": "udp",
+            "ports": [53],
+            "pattern": "",
+            "severity": "high",
+            "enabled": true
+        },
+        {
+            "id": "smb_attack",
+            "name": "SMB Attack",
+            "description": "Detects SMB/NetBIOS attack attempts",
+            "protocol": "tcp",
+            "ports": [139, 445],
+            "pattern": "",
+            "severity": "high",
+            "enabled": true
+        },
+        {
+            "id": "rdp_brute_force",
+            "name": "RDP Brute Force Attack",
+            "description": "Detects RDP brute force attempts",
+            "protocol": "tcp",
+            "ports": [3389],
+            "pattern": "",
+            "severity": "high",
+            "enabled": true
+        },
+        {
+            "id": "icmp_flood",
+            "name": "ICMP Flood Attack",
+            "description": "Detects ICMP flood/ping flood attacks",
+            "protocol": "icmp",
+            "ports": [],
+            "pattern": "",
+            "severity": "medium",
+            "enabled": true
+        },
+        {
+            "id": "syn_flood",
+            "name": "SYN Flood Attack",
+            "description": "Detects TCP SYN flood attacks",
+            "protocol": "tcp",
+            "ports": [],
+            "pattern": "",
+            "severity": "high",
+            "enabled": true
+        },
+        {
+            "id": "malware_communication",
+            "name": "Malware Communication",
+            "description": "Detects potential malware C&C communication",
+            "protocol": "tcp",
+            "ports": [1337, 31337, 4444, 5555, 6666, 7777, 8888, 9999],
+            "pattern": "",
+            "severity": "critical",
+            "enabled": true
+        },
+        {
+            "id": "suspicious_user_agent",
+            "name": "Suspicious User Agent",
+            "description": "Detects suspicious HTTP user agents",
+            "protocol": "tcp",
+            "ports": [80, 443, 8080, 8443],
+            "pattern": "(sqlmap|nikto|nmap|masscan|zap|burp|w3af|acunetix|nessus|openvas)",
+            "severity": "medium",
+            "enabled": true
+        },
+        {
+            "id": "directory_traversal",
+            "name": "Directory Traversal Attack",
+            "description": "Detects directory traversal attempts",
+            "protocol": "tcp",
+            "ports": [80, 443, 8080, 8443],
+            "pattern": "(\\.\\./|\\.\\.\\\\/|%2e%2e%2f|%2e%2e%5c)",
+            "severity": "medium",
+            "enabled": true
+        },
+        {
+            "id": "command_injection",
+            "name": "Command Injection Attack",
+            "description": "Detects command injection attempts",
+            "protocol": "tcp",
+            "ports": [80, 443, 8080, 8443],
+            "pattern": "(;\\s*(cat|ls|ps|id|whoami|uname|pwd|wget|curl|nc|netcat)\\s|\\|\\s*(cat|ls|ps|id|whoami|uname|pwd|wget|curl|nc|netcat)\\s)",
+            "severity": "high",
+            "enabled": true
+        }
+    ]
+}

@@ -1,0 +1,146 @@
+{
+    "general": {
+        "interface": "Wi-Fi",
+        "log_directory": "logs",
+        "max_alerts_in_memory": 2000,
+        "cleanup_interval": 3600,
+        "data_retention_days": 30,
+        "timezone": "UTC",
+        "debug_mode": false
+    },
+    "packet_capture": {
+        "buffer_size": 131072,
+        "timeout": 100,
+        "filter": "not (host 127.0.0.1 or host ::1)",
+        "promiscuous_mode": true,
+        "snap_length": 65535,
+        "enable_checksum_validation": true
+    },
+    "signature_detection": {
+        "signature_file": "config/attack_signatures.json",
+        "custom_signatures_dir": "config/custom_signatures/",
+        "enable_pattern_matching": true,
+        "case_sensitive": false,
+        "enable_regex_optimization": true,
+        "max_pattern_length": 4096,
+        "signature_update_interval": 86400
+    },
+    "anomaly_detection": {
+        "enable": true,
+        "window_size": 300,
+        "threshold": 2.5,
+        "min_samples": 20,
+        "detect_port_scans": true,
+        "detect_ddos": true,
+        "detect_volume_anomalies": true,
+        "detect_protocol_anomalies": true,
+        "detect_timing_anomalies": true,
+        "baseline_learning_period": 604800,
+        "adaptive_thresholds": true,
+        "statistical_methods": ["zscore", "iqr", "isolation_forest"]
+    },
+    "alerting": {
+        "alert_suppression_window": 300,
+        "max_alerts_per_window": 5,
+        "severity_levels": ["info", "low", "medium", "high", "critical"],
+        "log_format": "json",
+        "enable_email_notifications": false,
+        "enable_syslog": false,
+        "enable_webhook_notifications": false,
+        "correlation_window": 600,
+        "auto_acknowledge_duplicates": true
+    },
+    "web_dashboard": {
+        "enable": true,
+        "host": "127.0.0.1",
+        "port": 5000,
+        "refresh_interval": 2,
+        "max_alerts_display": 200,
+        "enable_ssl": false,
+        "session_timeout": 3600,
+        "enable_authentication": false,
+        "chart_data_points": 100
+    },
+    "performance": {
+        "max_packet_rate": 50000,
+        "analysis_threads": 4,
+        "memory_limit_mb": 1024,
+        "enable_packet_sampling": true,
+        "sampling_rate": 0.1,
+        "queue_size": 10000,
+        "batch_processing": true,
+        "batch_size": 100
+    },
+    "detection": {
+        "whitelist": {
+            "domains": [
+                "google.com", "googleapis.com", "gstatic.com", "googleusercontent.com",
+                "microsoft.com", "windows.com", "office.com", "live.com", "outlook.com",
+                "amazon.com", "amazonaws.com", "cloudfront.net", "s3.amazonaws.com",
+                "facebook.com", "fbcdn.net", "instagram.com", "whatsapp.com",
+                "apple.com", "icloud.com", "cdn.apple.com",
+                "cloudflare.com", "cdnjs.cloudflare.com",
+                "github.com", "githubusercontent.com",
+                "stackoverflow.com", "stackexchange.com",
+                "wikipedia.org", "wikimedia.org",
+                "youtube.com", "ytimg.com", "googlevideo.com"
+            ],
+            "ip_ranges": [
+                "8.8.8.8/32", "8.8.4.4/32",
+                "1.1.1.1/32", "1.0.0.1/32",
+                "208.67.222.222/32", "208.67.220.220/32",
+                "9.9.9.9/32", "149.112.112.112/32"
+            ],
+            "ports": [53, 123, 443, 80],
+            "protocols": ["DNS", "NTP", "HTTPS", "HTTP"],
+            "user_agents": [
+                "Mozilla/5.0*",
+                "Chrome/*",
+                "Safari/*",
+                "Edge/*"
+            ]
+        },
+        "confidence_scoring": {
+            "enable": true,
+            "min_confidence": 0.6,
+            "suppress_low_confidence": true,
+            "confidence_decay_factor": 0.1,
+            "whitelist_confidence_bonus": 0.3
+        },
+        "threat_intelligence": {
+            "enable": false,
+            "feeds": [],
+            "update_interval": 3600,
+            "cache_ttl": 86400
+        },
+        "machine_learning": {
+            "enable": false,
+            "model_path": "models/",
+            "retrain_interval": 604800,
+            "feature_extraction": "statistical",
+            "algorithms": ["isolation_forest", "one_class_svm"]
+        }
+    },
+    "forensics": {
+        "enable_packet_capture": true,
+        "capture_directory": "captures",
+        "max_capture_size_mb": 1000,
+        "capture_rotation": true,
+        "full_packet_capture": false,
+        "metadata_only": true
+    },
+    "integration": {
+        "siem": {
+            "enable": false,
+            "type": "splunk",
+            "endpoint": "",
+            "api_key": ""
+        },
+        "api": {
+            "enable": true,
+            "port": 8080,
+            "rate_limiting": true,
+            "max_requests_per_minute": 100
+        }
+    }
+}
